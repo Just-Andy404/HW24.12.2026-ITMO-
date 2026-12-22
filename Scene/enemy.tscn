@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c3y64v6hf8bhv"]
+
+[ext_resource type="Script" uid="uid://bjwyny70uo6em" path="res://Scripts/Enemy.cs" id="1_yww8s"]
+
+[sub_resource type="SphereShape3D" id="body"]
+radius = 0.48
+
+[sub_resource type="StandardMaterial3D" id="color"]
+shading_mode = 0
+albedo_color = Color(0.8, 0.25, 0.22, 1)
+
+[sub_resource type="CylinderMesh" id="disc"]
+top_radius = 0.54
+bottom_radius = 0.54
+height = 0.04
+
+[node name="Enemy" type="CharacterBody3D" unique_id=194360573]
+script = ExtResource("1_yww8s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1569515468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+shape = SubResource("body")
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=1752701228]
+material_override = SubResource("color")
+mesh = SubResource("disc")
+
+[node name="Status" type="Label3D" parent="." unique_id=2000825062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
+pixel_size = 0.008
+billboard = 1
+no_depth_test = true
+font_size = 40
+outline_size = 10
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=710570773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+pixel_size = 0.007
+billboard = 1
+texture_filter = 0

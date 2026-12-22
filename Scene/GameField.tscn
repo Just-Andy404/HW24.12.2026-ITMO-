@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://blvtwkij07875"]
+
+[ext_resource type="Texture2D" uid="uid://cvd685hajun8g" path="res://asset/Symmetrical Purple Guardian Helm Emblem.png" id="1_2gojd"]
+[ext_resource type="Texture2D" uid="uid://b00nfh1ae25fh" path="res://icon.svg" id="2_uf45v"]
+[ext_resource type="Script" uid="uid://blna36mi63un5" path="res://Scripts/EnemySpawner.cs" id="3_4ksmu"]
+[ext_resource type="Script" uid="uid://c00fvsapu5adr" path="res://Scripts/GoblinBuilder.cs" id="4_6ixti"]
+[ext_resource type="PackedScene" uid="uid://c3y64v6hf8bhv" path="res://Scene/enemy.tscn" id="4_cmtte"]
+[ext_resource type="Script" uid="uid://b3ccccj5wnrgo" path="res://Scripts/DragonBuilder.cs" id="5_tnuqi"]
+[ext_resource type="Script" uid="uid://dpx324fycc8x4" path="res://Scripts/SkeletonBuilder.cs" id="6_tnuqi"]
+[ext_resource type="Texture2D" uid="uid://c7m0dxlr0wn6n" path="res://asset/goblin copy.png" id="6_w7ju8"]
+[ext_resource type="Texture2D" uid="uid://b3sqcqxwxqusv" path="res://asset/dragon copy.png" id="8_8x0i3"]
+[ext_resource type="Texture2D" uid="uid://t1kl06b7hs55" path="res://asset/skeleton copy.png" id="10_k4y1d"]
+
+
+[ext_resource type="Script" path="res://Scripts/Player.cs" id="player"]
+[ext_resource type="Script" path="res://Scripts/Arena.cs" id="arena"]
+
+[sub_resource type="SphereShape3D" id="body"]
+radius = 0.48
+
+[sub_resource type="CylinderMesh" id="disc"]
+top_radius = 0.54
+bottom_radius = 0.54
+height = 0.04
+
+[sub_resource type="StandardMaterial3D" id="color"]
+shading_mode = 0
+albedo_color = Color(0.2, 0.7, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="ground"]
+shading_mode = 0
+albedo_texture = ExtResource("1_2gojd")
+albedo_color = Color(0.52, 0.52, 0.65, 1)
+
+[sub_resource type="PlaneMesh" id="floor"]
+material = SubResource("ground")
+size = Vector2(14, 21)
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.047, 0.04, 0.1, 1)
+
+[node name="GameField" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+projection = 1
+size = 13.5
+position = Vector3(0, 17.82, 9.08)
+rotation_degrees = Vector3(-63, 0, 0)
+environment = SubResource("env")
+
+[node name="Arena" type="MeshInstance3D" parent="."]
+mesh = SubResource("floor")
+script = ExtResource("arena")
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("Arena", "HealthLabel")]
+position = Vector3(4, 0, 2)
+script = ExtResource("player")
+Arena = NodePath("../Arena")
+HealthLabel = NodePath("../HUD/Health")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+position = Vector3(0, 0.48, 0)
+shape = SubResource("body")
+
+[node name="Base" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("disc")
+material_override = SubResource("color")
+
+[node name="Sprite3D" type="Sprite3D" parent="Player"]
+position = Vector3(0, 0.92, 0)
+billboard = 1
+shaded = false
+texture = ExtResource("2_uf45v")
+pixel_size = 0.011
+
+[node name="EnemySpawner" type="Node3D" parent="." node_paths=PackedStringArray("Player")]
+position = Vector3(-4, 0, 0)
+Player = NodePath("../Player")
+script = ExtResource("3_4ksmu")
+EnemyScene = ExtResource("4_cmtte")
+
+[node name="GoblinBuilder" type="Node" parent="EnemySpawner" unique_id=1953966902]
+script = ExtResource("4_6ixti")
+Sprite = ExtResource("6_w7ju8")
+
+[node name="DragonBuilder" type="Node" parent="EnemySpawner" unique_id=271628650]
+script = ExtResource("5_tnuqi")
+Sprite = ExtResource("8_8x0i3")
+
+[node name="SkeletonBuilder" type="Node" parent="EnemySpawner" unique_id=1396668653]
+script = ExtResource("6_tnuqi")
+Sprite = ExtResource("10_k4y1d")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Controls" type="Label" parent="HUD"]
+anchors_preset = 12
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "WASD   движение       Пробел   удар до 3 м       1   гоблин       2   дракон       3   скелет       R   сброс"
+horizontal_alignment = 1
+
+[node name="Health" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 8.0
+theme_override_colors/font_color = Color(0.5, 0.9, 1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
